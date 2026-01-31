@@ -1,0 +1,108 @@
+<html class="light" lang="en"><head></head><body class="bg-[#1a1c22] min-h-screen flex items-center justify-center">```html
+
+
+
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AI Email Composer V1 - PartnerScout AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            "primary": "#1346ec",
+                            "background-light": "#f6f6f8",
+                            "background-dark": "#101422",
+                        },
+                        fontFamily: {
+                            "display": ["Inter", "sans-serif"]
+                        },
+                        borderRadius: {
+                            "DEFAULT": "0.5rem",
+                            "lg": "1rem",
+                            "xl": "1.5rem",
+                            "full": "9999px"
+                        },
+                    },
+                },
+            }
+        </script>
+    <style type="text/tailwindcss">
+            @layer base {
+                body { @apply font-display; }
+            }
+        </style>
+    
+    
+    <div class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white dark:bg-background-dark w-full max-w-[700px] rounded-lg shadow-2xl flex flex-col overflow-hidden border border-[#dbdee6] dark:border-white/10">
+    <div class="flex items-center justify-between px-8 py-6 border-b border-[#f0f1f4] dark:border-white/10">
+    <div class="flex items-center gap-3">
+    <div class="p-2 bg-primary/10 text-primary rounded-lg">
+    <span class="material-symbols-outlined text-xl">edit_square</span>
+    </div>
+    <h2 class="text-[#111318] dark:text-white text-xl font-bold leading-tight">Compose Outreach</h2>
+    </div>
+    <button class="text-[#616b89] hover:text-[#111318] dark:hover:text-white transition-colors">
+    <span class="material-symbols-outlined">close</span>
+    </button>
+    </div>
+    <div class="p-8 flex flex-col overflow-y-auto max-h-[80vh]">
+    <div class="flex flex-col gap-2 mb-6">
+    <label class="text-[#616b89] text-[12px] font-bold tracking-wider uppercase">TO</label>
+    <div class="flex flex-wrap items-center gap-2 p-3 border border-[#dbdee6] dark:border-white/10 rounded-xl bg-white dark:bg-white/5 min-h-[56px]">
+    <div class="flex items-center gap-2 bg-primary text-white px-3 py-1.5 rounded-full text-sm font-medium">
+    <span>partnerships@maison-luxe.com</span>
+    <span class="material-symbols-outlined text-xs cursor-pointer">close</span>
+    </div>
+    </div>
+    </div>
+    <div class="flex flex-col gap-2 mb-6">
+    <div class="flex items-center justify-between">
+    <label class="text-[#616b89] text-[12px] font-bold tracking-wider uppercase">SUBJECT</label>
+    <div class="flex h-6 items-center justify-center gap-x-1.5 rounded-full bg-primary/5 dark:bg-white/10 px-3">
+    <span class="material-symbols-outlined text-[14px] text-primary">auto_awesome</span>
+    <p class="text-primary dark:text-white text-[10px] font-bold tracking-wider uppercase">AI Generated</p>
+    </div>
+    </div>
+    <input class="form-input w-full rounded-xl text-[#111318] dark:text-white border border-[#dbdee6] dark:border-white/10 bg-white dark:bg-white/5 focus:border-primary focus:ring-0 h-14 px-4 text-base font-medium" value="Exploring a Strategic Partnership: PartnerScout x Maison Luxe"/>
+    </div>
+    <div class="flex flex-col gap-2">
+    <label class="text-[#616b89] text-[12px] font-bold tracking-wider uppercase">EMAIL BODY</label>
+    <textarea class="form-textarea w-full rounded-xl text-[#111318] dark:text-white border border-[#dbdee6] dark:border-white/10 bg-white dark:bg-white/5 focus:border-primary focus:ring-0 p-4 text-base font-normal leading-relaxed resize-none" rows="10">Dear Maison Luxe Partnerships Team,
+    I've been following your recent expansion into the sustainable high-jewelry market and was deeply impressed by the "Heritage Renewed" collection. 
+    At PartnerScout AI, we specialize in connecting luxury brands with high-intent corporate partners that align with premium brand values. Based on our latest market intelligence, there is a significant synergy between Maison Luxe’s craftsmanship and our upcoming curated lifestyle events for private wealth clients.
+    I’d love to briefly share how a strategic collaboration could amplify your reach among our verified high-net-worth segment. Are you available for a 10-minute introductory call next Tuesday?
+    Warm regards,
+    Alex Chen
+    Partnerships Director, PartnerScout AI</textarea>
+    <p class="mt-4 text-[#616b89] text-sm font-normal flex items-center gap-1.5">
+    <span class="material-symbols-outlined text-[16px]">info</span>
+                        Drafted by PartnerScout AI • Personalized based on brand values
+                    </p>
+    </div>
+    <div class="mt-6 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+    <button class="flex items-center gap-2 px-4 py-2.5 text-sm font-bold text-[#111318] dark:text-white bg-white dark:bg-white/5 border border-[#dbdee6] dark:border-white/20 rounded-xl hover:bg-[#f0f1f4] dark:hover:bg-white/10 transition-all">
+    <span class="material-symbols-outlined text-sm">refresh</span>
+                            Regenerate
+                        </button>
+    <button class="flex items-center gap-2 px-4 py-2.5 text-sm font-bold text-[#111318] dark:text-white bg-white dark:bg-white/5 border border-[#dbdee6] dark:border-white/20 rounded-xl hover:bg-[#f0f1f4] dark:hover:bg-white/10 transition-all">
+    <span class="material-symbols-outlined text-sm">content_copy</span>
+                            Copy
+                        </button>
+    </div>
+    <button class="flex items-center gap-2 px-6 py-2.5 rounded-xl text-white font-bold text-sm tracking-wide bg-gradient-to-r from-primary to-[#7c3aed] hover:shadow-lg hover:shadow-primary/30 transition-all active:scale-95">
+    <span>Send Email</span>
+    <span class="material-symbols-outlined text-sm">send</span>
+    </button>
+    </div>
+    </div>
+    </div>
+    </div>
+    
+    ```</body></html>

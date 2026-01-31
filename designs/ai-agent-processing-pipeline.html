@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Agent Processing Pipeline - PartnerScout AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3c83f6",
+                        "background-global": "#F9FAFB",
+                        "dark-primary": "#111827",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pulse-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .3; }
+        }
+        .marching-ants {
+            background-image: linear-gradient(90deg, #3c83f6 50%, transparent 50%);
+            background-size: 15px 2px;
+            height: 2px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #D1D5DB;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-global font-display text-slate-900 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<header class="flex items-center justify-between border-b border-slate-200 px-6 lg:px-10 h-16 bg-white sticky top-0 z-50">
+<div class="flex items-center gap-2 flex-shrink-0">
+<div class="size-8 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6_330)">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</g>
+<defs><clipPath id="clip0_6_330"><rect fill="white" height="48" width="48"></rect></clipPath></defs>
+</svg>
+</div>
+<h2 class="text-dark-primary text-lg font-bold tracking-tight">PartnerScout AI</h2>
+</div>
+<nav class="hidden lg:flex items-center gap-8 absolute left-1/2 -translate-x-1/2 h-full">
+<a class="text-slate-500 hover:text-dark-primary text-sm font-medium h-full flex items-center" href="#">Dashboard</a>
+<a class="text-dark-primary text-sm font-semibold border-b-2 border-primary h-full flex items-center" href="#">Onboarding</a>
+<a class="text-slate-500 hover:text-dark-primary text-sm font-medium h-full flex items-center" href="#">Analytics</a>
+</nav>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer hover:text-dark-primary text-xl">notifications</span>
+<span class="material-symbols-outlined text-slate-500 cursor-pointer hover:text-dark-primary text-xl">settings</span>
+<div class="flex items-center justify-center size-9 rounded-full bg-[#FDE6D2] border border-[#FAD3B2] text-[#8C5E3C] cursor-pointer">
+<span class="material-symbols-outlined text-2xl">account_circle</span>
+</div>
+</div>
+</header>
+<div class="w-full bg-[#EFF6FF] border-b border-blue-100 py-1.5 sticky top-16 z-40">
+<div class="flex items-center justify-center gap-3 text-[11px] font-medium text-blue-600 tracking-wide uppercase">
+<span class="flex items-center gap-1.5">
+<span class="text-[10px] pulse-dot">●</span>
+                Discovery in Progress
+            </span>
+<span class="text-blue-300">•</span>
+<span>Estimated time: 2:34</span>
+<span class="text-blue-300">•</span>
+<a class="text-blue-700 hover:underline font-bold" href="#">Cancel Discovery</a>
+</div>
+</div>
+<main class="flex-1 flex flex-col items-center py-8 px-4 lg:px-20 max-w-[1400px] mx-auto w-full gap-8">
+<div class="w-full @container">
+<div class="flex flex-1 flex-col items-start justify-between gap-4 rounded-xl border border-blue-100 bg-gradient-to-r from-[#EFF6FF] to-[#DBEAFE] p-6 @[480px]:flex-row @[480px]:items-center shadow-sm">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center size-12 rounded-full bg-white/50 text-[#1E40AF] shadow-sm">
+<span class="material-symbols-outlined text-3xl">radar</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-[#1E40AF] text-lg font-bold leading-tight">Scanning Global Influencer Database...</p>
+<p class="text-[#1E3A8A]/70 text-base font-medium leading-normal">Active clusters: 14 agents • Estimated time remaining: 2:34</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<button class="flex min-w-[140px] items-center justify-center gap-2 rounded-lg h-10 px-4 bg-[#1E40AF] text-white text-sm font-bold shadow-lg shadow-blue-900/10 hover:bg-blue-800 transition-all">
+<span class="material-symbols-outlined text-sm">sensors</span>
+<span class="truncate">Radar Pulse Active</span>
+</button>
+</div>
+</div>
+</div>
+<section class="w-full">
+<h3 class="text-dark-primary text-[22px] font-bold tracking-tight mb-6">Agent Pipeline</h3>
+<div class="flex flex-col lg:flex-row items-center gap-4 relative">
+<div class="flex-1 w-full flex flex-col gap-3 rounded-xl border-l-4 border-l-emerald-500 border border-slate-200 bg-white p-5 shadow-sm">
+<div class="flex justify-between items-start">
+<div class="text-emerald-500 p-2 bg-emerald-50 rounded-lg">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-emerald-600 bg-emerald-50 px-2 py-1 rounded">Completed</span>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="text-dark-primary text-base font-bold leading-tight">Brand Analyzer</h2>
+<p class="text-slate-500 text-sm font-normal leading-normal">12 brand attributes extracted from context</p>
+</div>
+</div>
+<div class="hidden lg:block w-12 marching-ants opacity-20"></div>
+<div class="lg:hidden h-8 w-px border-l-2 border-dotted border-primary/20"></div>
+<div class="flex-1 w-full flex flex-col gap-3 rounded-xl border-l-4 border-l-primary border border-primary/10 bg-white p-5 shadow-md scale-105 z-10">
+<div class="flex justify-between items-start">
+<div class="text-primary p-2 bg-primary/5 rounded-lg">
+<span class="material-symbols-outlined animate-spin">sync</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/5 px-2 py-1 rounded">Processing</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-end mb-1">
+<h2 class="text-dark-primary text-base font-bold leading-tight">Discovery Engine</h2>
+<span class="text-xs font-bold text-primary">68%</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 68%;"></div>
+</div>
+<p class="text-slate-500 text-xs mt-1 font-medium italic">1,847 / 2,500 profiles analyzed</p>
+</div>
+</div>
+<div class="hidden lg:block w-12 marching-ants opacity-10"></div>
+<div class="lg:hidden h-8 w-px border-l-2 border-dotted border-slate-200"></div>
+<div class="flex-1 w-full flex flex-col gap-3 rounded-xl border-l-4 border-l-slate-400 border border-slate-200 bg-white p-5 opacity-60">
+<div class="flex justify-between items-start">
+<div class="text-slate-400 p-2 bg-slate-50 rounded-lg">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 bg-slate-50 px-2 py-1 rounded">Pending</span>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="text-dark-primary text-base font-bold leading-tight">Scoring Agent</h2>
+<p class="text-slate-500 text-sm font-normal leading-normal">Awaiting discovery batch completion...</p>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
+<div class="lg:col-span-5 flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="text-dark-primary font-bold flex items-center gap-2">
+                        Live Discovery Feed
+                        <span class="bg-red-50 text-red-500 text-[10px] px-1.5 py-0.5 rounded font-black pulse-dot border border-red-100">LIVE</span>
+</h3>
+</div>
+<div class="flex flex-col gap-3 max-h-[400px] overflow-y-auto custom-scrollbar pr-2">
+<div class="flex items-center gap-3 p-3 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 transition-colors shadow-sm">
+<div class="size-10 rounded-full bg-slate-100 shrink-0 overflow-hidden">
+<img alt="profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqfEy0LarFE6zXlpBYdZMUhSxqFqlNt53-dYgUW_7qFcSBmbWJWsxzdo2hq4-jgz18t12Dl7X-dzwnYh_-DeUuHXgGNNfS5ASVsmlmuOt51ccQwSsamFRU_7HTQYlLeWow2ejx5RbFJ47fU9IW5CXZiTK9Zd_AG_sNPiZPltUvXWRKn33ou-LCKfHh4g4YWFntB011VMLpT3hxCefAKsAOH7bsQv5hMNEWTXyEVguW7eugAbBpMyPe8O_Cj_MIXA7xQ1-E4UpuUoc"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-dark-primary">@luxe_parisian</p>
+<p class="text-xs text-slate-500">Matched: Luxury, Travel, Paris</p>
+</div>
+<span class="text-[10px] font-medium text-slate-400">2s ago</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-white border border-slate-200 shadow-sm">
+<div class="size-10 rounded-full bg-slate-100 shrink-0 overflow-hidden">
+<img alt="profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy4G9gbImBPllKCXqgizm1iQgI3mQLj2s4t4cC9YWP_QQJKdBY_wqCBRZzgo0bgRVieF3m5HWEThfCBl3Ad3z5YyRz8V4b4KVyo4Sj3J_cGoQbbsDwJgphqMpqEHwSvTXxcgAVA-lO4_nRODsA-kBhPoZpIRtm1D2bmc3BnTW8qk1mifPkO-ty3YEBiq4w-wqgvIy51SXHlpAYirm-rAdtWQb116FdyzoPpMI6dmCXJkQ_ODJRXwc3_o7AOXsjy_tCZIOrk5Rez0E"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-dark-primary">@milano_elegance</p>
+<p class="text-xs text-slate-500">Matched: Fashion, Editorial</p>
+</div>
+<span class="text-[10px] font-medium text-slate-400">5s ago</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-white border border-slate-200 shadow-sm">
+<div class="size-10 rounded-full bg-slate-100 shrink-0 overflow-hidden">
+<img alt="profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApw6dSByqpOZdaY97CYFmj5nEmjOn2VX5VeFq5gknGnZHNsHzOm0tFKExS6-C6u-KhBZgt2K52tVUsVhukfGT7MKmt0ztEh-vi59LMbVy__JmJDslHrwzhCgI6miB5dZcc8KJnEkpfibPQimgCsimR-0pmmlPiHGvTtbpHRQsY1U3f646CNbV7Gm3V7k1B-RzsSSyDwwucuu0JE6XZqy_r4cif9PYdO7-_gaAFxZMLjztjpywXRvBxiLh0VyKykEjOCbVSNepD324"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-dark-primary">@tokyo_vibes_24</p>
+<p class="text-xs text-slate-500">Matched: Tech, Urban Photography</p>
+</div>
+<span class="text-[10px] font-medium text-slate-400">12s ago</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-white border border-slate-200 shadow-sm">
+<div class="size-10 rounded-full bg-slate-100 shrink-0 overflow-hidden">
+<img alt="profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQLpvRE4RKsXqWarjJ2pyCMLHmJlfk7KN87PbYh_hNRWlqoc3ECmczBLUh-z97_EqhrrWBKfIk-n7r1zhT6yGr03W4CYH1QnKXWhsdcyq_kWngKi9PJ2FPFBLueykOe_wYr-gqWD7IkBrZaOhM8JQZf4xDy5o0ZuKkW43gpYceWszOiCdZ-IblPhccArvrzEnCmTPTs76w1FA6k_CG7lr3yEciVFgANKNp01eBsOq7-6PaB2ZzkFHihPGlZnN5l6_R2al34BqYbnU"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-dark-primary">@berlin_underground</p>
+<p class="text-xs text-slate-500">Matched: Music, Nightlife</p>
+</div>
+<span class="text-[10px] font-medium text-slate-400">18s ago</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-white border border-slate-200 shadow-sm">
+<div class="size-10 rounded-full bg-slate-100 shrink-0 overflow-hidden">
+<img alt="profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCibhuQNQ-4s-PARgQPfsCbgTRtWIaAe0QUeVvOJLM2CXRWnjW4KPO6bqq5oZR-v8BD2kgZ6mf3L0GiKL5GPnUKca8eLzssdV4CtY9C9IDuhhZkAi2WOJUp47SgL_hhKrDITAEMQAu-pk9_zbV-MPwRsdoh145QzsxkMr0JSkP4gSCGAbmJPihxyHBp0j7oDDPtv2kibrG4x3xG0t11HEfOHTVQSzmIpgHT0PGGVty2w16u0WL6rejcNcf3hc49L0Sx1VmBg2_sHnc"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-dark-primary">@sydney_sunsets</p>
+<p class="text-xs text-slate-500">Matched: Wellness, Outdoors</p>
+</div>
+<span class="text-[10px] font-medium text-slate-400">32s ago</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7 flex flex-col gap-6">
+<h3 class="text-dark-primary font-bold px-2">Discovery Stats</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-5 rounded-xl border border-slate-200 bg-white shadow-sm">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Profiles Scanned</p>
+<p class="text-3xl font-bold text-primary tracking-tighter">4,209</p>
+<div class="mt-2 flex items-center text-emerald-600 text-xs gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>12% from last min</span>
+</div>
+</div>
+<div class="p-5 rounded-xl border border-slate-200 bg-white shadow-sm">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Hashtags Searched</p>
+<p class="text-3xl font-bold text-primary tracking-tighter">12 / 15</p>
+<div class="mt-2 w-full bg-slate-100 h-1 rounded-full">
+<div class="bg-primary h-full rounded-full" style="width: 80%;"></div>
+</div>
+</div>
+<div class="p-5 rounded-xl border border-slate-200 bg-white shadow-sm">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Eng. Rate Avg</p>
+<p class="text-3xl font-bold text-primary tracking-tighter">4.21%</p>
+<p class="text-xs text-slate-400 mt-2 font-medium">Industry Avg: 2.1%</p>
+</div>
+<div class="p-5 rounded-xl border border-slate-200 bg-white shadow-sm">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Platforms</p>
+<div class="flex gap-2 mt-2">
+<div class="p-1.5 bg-slate-50 rounded text-slate-400 hover:text-primary transition-colors cursor-help" title="Instagram">
+<span class="material-symbols-outlined text-xl">camera_alt</span>
+</div>
+<div class="p-1.5 bg-slate-50 rounded text-slate-400 hover:text-primary transition-colors cursor-help" title="TikTok">
+<span class="material-symbols-outlined text-xl">music_note</span>
+</div>
+<div class="p-1.5 bg-slate-50 rounded text-slate-400 hover:text-primary transition-colors cursor-help" title="YouTube">
+<span class="material-symbols-outlined text-xl">smart_display</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 rounded-xl border border-slate-200 bg-white shadow-sm">
+<h4 class="text-sm font-bold mb-4 flex items-center gap-2 text-dark-primary">
+<span class="material-symbols-outlined text-primary text-lg">fact_check</span>
+                        Discovery Pipeline Checklist
+                    </h4>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-emerald-500 text-sm">check_circle</span>
+<span class="text-sm text-slate-600">Identity extraction from brand kit</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-emerald-500 text-sm">check_circle</span>
+<span class="text-sm text-slate-600">Hashtag expansion &amp; cluster generation</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-3.5 rounded-full border-2 border-primary/50 flex items-center justify-center">
+<div class="size-1.5 rounded-full bg-primary animate-pulse"></div>
+</div>
+<span class="text-sm font-semibold text-primary">Cross-platform profile validation</span>
+</div>
+<div class="flex items-center gap-3 opacity-40">
+<div class="size-3.5 rounded-full border-2 border-slate-400"></div>
+<span class="text-sm text-slate-500">AI scoring &amp; alignment validation</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-8 right-8 z-50">
+<div class="group cursor-pointer bg-white text-primary px-6 py-4 rounded-xl shadow-2xl flex items-center gap-4 border-2 border-primary/20 hover:scale-105 transition-transform duration-300">
+<div class="flex -space-x-3">
+<div class="size-8 rounded-full border-2 border-white bg-slate-100 overflow-hidden">
+<img alt="match" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw1gMme6dcOVXh3BvRHtf1YD4sMxcUXScz3JNa5VtOgJhjmNU-Iu57UXc8qudibeFhPalbqpMz1ao6pld3PfUd9uDo81rPnqjosY59puoz4ep7xWV5QAwGV8TStI4PvM3ZQLCbToGAgeJ1P_oR0r1kN1b7UjFMYNfiHPIPXpp7GlqETmSZtFHdXVSSr4RstyAhUVRTP8xOSxRvOTAcYn8xSbJ2vQzBGMgpQeXN9R8lmjIcxRf0kuguv704OnacDB4uzUHXVDaE0_s"/>
+</div>
+<div class="size-8 rounded-full border-2 border-white bg-slate-100 overflow-hidden">
+<img alt="match" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8NJwElYyfOmnQ3OibpkJR6Sx-2j6-vMW8EPfjreAhAj64u1o302RJDkWiQQcQwjWJLHg-GB_L7CxNP52VXUIQyeL8hsaScHhGdn7ByAgA7QMTFOMuYoMAlYVHONziGNJD5Oy_Yn6eIdd7BVBtDraEdweDvgJHArKFv8v-WGpYSLvotXDF8Tmk0QWV082JR9h_eRAExJNffdx7mYXjBAaYro_fqEBFCIihQM3KGyYrcIPm_HTzMFe_-IjLaDGEWB4tMbWOASY3xMc"/>
+</div>
+<div class="size-8 rounded-full border-2 border-white bg-primary flex items-center justify-center text-[10px] font-bold text-white">+122</div>
+</div>
+<div>
+<p class="text-xs font-bold opacity-60 uppercase tracking-widest leading-none mb-1">Preview Ready</p>
+<p class="text-lg font-black leading-none text-dark-primary">124 matches</p>
+</div>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+
+</body></html>

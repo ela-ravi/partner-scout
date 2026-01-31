@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Refined Discovery Dashboard - PartnerScout AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1346ec",
+                        "match-blue": "#3b82f6",
+                        "match-green": "#10b981",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101422",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen font-display">
+<header class="sticky top-0 z-50 w-full bg-white dark:bg-[#1a1e2e] border-b border-solid border-[#e5e7eb] dark:border-[#2d334a] px-4 md:px-10 py-3">
+<div class="max-w-[1200px] mx-auto flex items-center justify-between gap-4">
+<div class="flex items-center shrink-0">
+<div class="flex items-center gap-2 text-primary">
+<div class="size-8">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6_330)">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</g>
+<defs><clipPath id="clip0_6_330"><rect fill="white" height="48" width="48"></rect></clipPath></defs>
+</svg>
+</div>
+<h2 class="text-[#111318] dark:text-white text-lg font-bold leading-tight tracking-tight">PartnerScout AI</h2>
+</div>
+</div>
+<nav class="hidden lg:flex items-center gap-8 flex-1 justify-center">
+<a class="text-primary text-sm font-semibold leading-normal border-b-2 border-primary pb-1" href="#">Dashboard</a>
+<a class="text-[#616b89] dark:text-gray-400 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Onboarding</a>
+<a class="text-[#616b89] dark:text-gray-400 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Analytics</a>
+</nav>
+<div class="flex items-center gap-4 lg:gap-6 flex-1 justify-end">
+<div class="hidden sm:flex items-center max-w-xs w-full">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#616b89]">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-background-light dark:bg-[#101422] border-none rounded-xl text-sm focus:ring-2 focus:ring-primary/20" placeholder="Search brands, influencers, or markets..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-[#f0f1f4] dark:bg-[#2d334a] text-[#111318] dark:text-white hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-[#f0f1f4] dark:bg-[#2d334a] text-[#111318] dark:text-white hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="ml-2 bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-gray-200" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDJZG8b1lwkPkDbjA4_nVi2Ax5OP2mEUqMGDx-KX4InmftF54lwbkn42pBoJUExwALEjuwWadRi68r2nPZ1D4hRQP3no2kV2vcS94fe6TpeXh51kyqV3cv8AYNRw7Jh6Cm8RmX1Et9IKCac3nBzA8aXE-YLqNvm4bMN2u12BWck0tzpIIgI36p3IAz3LyaCdhe0hjQYGEzaSzO5h8IubLs00jtrxyiYC8gIgUMt0zEjHz9YgtGmQ5atjwzwEV2N9WNSVyZi4PIwTr4");'></div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-4 md:px-10 py-8">
+<div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+<h1 class="text-[#111318] dark:text-white text-3xl font-black leading-tight tracking-[-0.033em]">Discovery Dashboard</h1>
+</div>
+<div class="mb-8">
+<div class="flex border-b border-[#dbdee6] dark:border-[#2d334a] gap-8">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-[#616b89] dark:text-gray-400 pb-[13px] pt-2 hover:text-primary transition-colors" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">NEW</p>
+<p class="text-[10px] text-[#616b89] dark:text-gray-500 font-medium mt-0.5">Freshly discovered</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-[#616b89] dark:text-gray-400 pb-[13px] pt-2 hover:text-primary transition-colors" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">PROCESSING</p>
+<p class="text-[10px] text-[#616b89] dark:text-gray-500 font-medium mt-0.5">Being scored</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-primary text-primary pb-[13px] pt-2" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">DONE</p>
+<p class="text-[10px] text-primary/70 font-medium mt-0.5">Final ranked</p>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#1a1e2e] border border-[#dbdee6] dark:border-[#2d334a] shadow-sm">
+<p class="text-[#616b89] dark:text-gray-400 text-sm font-medium leading-normal">Profiles Discovered</p>
+<div class="flex items-baseline gap-2">
+<p class="text-[#111318] dark:text-white tracking-light text-2xl font-bold leading-tight">247</p>
+<p class="text-[#07883d] text-sm font-semibold leading-normal flex items-center"><span class="material-symbols-outlined !text-[16px]">trending_up</span> +12%</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#1a1e2e] border border-[#dbdee6] dark:border-[#2d334a] shadow-sm">
+<p class="text-[#616b89] dark:text-gray-400 text-sm font-medium leading-normal">High Matches</p>
+<div class="flex items-baseline gap-2">
+<p class="text-[#111318] dark:text-white tracking-light text-2xl font-bold leading-tight">89</p>
+<p class="text-[#07883d] text-sm font-semibold leading-normal flex items-center"><span class="material-symbols-outlined !text-[16px]">trending_up</span> +5%</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#1a1e2e] border border-[#dbdee6] dark:border-[#2d334a] shadow-sm">
+<p class="text-[#616b89] dark:text-gray-400 text-sm font-medium leading-normal">Pending Outreach</p>
+<div class="flex items-baseline gap-2">
+<p class="text-[#111318] dark:text-white tracking-light text-2xl font-bold leading-tight">34</p>
+<p class="text-[#e73c08] text-sm font-semibold leading-normal flex items-center"><span class="material-symbols-outlined !text-[16px]">trending_down</span> -2%</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#1a1e2e] border border-[#dbdee6] dark:border-[#2d334a] shadow-sm">
+<p class="text-[#616b89] dark:text-gray-400 text-sm font-medium leading-normal">Campaign ROI</p>
+<div class="flex items-baseline gap-2">
+<p class="text-[#111318] dark:text-white tracking-light text-2xl font-bold leading-tight">4.2x</p>
+<p class="text-[#07883d] text-sm font-semibold leading-normal flex items-center"><span class="material-symbols-outlined !text-[16px]">trending_up</span> +0.5%</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+<div class="bg-white dark:bg-[#1a1e2e] border border-[#dbdee6] dark:border-[#2d334a] rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col items-center text-center">
+<div class="relative mb-6">
+<div class="size-[120px] bg-center bg-no-repeat bg-cover rounded-full border border-gray-100 dark:border-gray-800" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAlYcjBTHbal5-S6imb2uVKxaTOqxFPBZuhdGTbVo21MhtrITR6WNSaJ8NDeyUMbAPGWFpK-jxZhGx-Ye5O_7rewn3x6bg59PsRmfbFelBQw1deaOFFJp_fFOQ-P8K99-oYvd1M-NIlEQyNfyqT9wHDnXu4ZZ048WrrOz4-kTutrdFHCE25vlpUiZRU6ZHcH6LVtguQW5tPF90CNRlH5AZ2INm-qsVA0G6H2wZF-XfP8zi3Kztnv8cB2WARgrBkeZk2MPYLrZNVCuM");'></div>
+<div class="absolute -top-2 -right-2 size-[60px] bg-match-blue text-white rounded-full flex items-center justify-center font-bold text-sm border-4 border-white dark:border-[#1a1e2e] shadow-sm">87%</div>
+</div>
+<div class="mb-6 flex-1 w-full">
+<h3 class="text-[#111318] dark:text-white text-lg font-bold">@chic_minimalist</h3>
+<div class="mt-2 space-y-1">
+<p class="text-[#616b89] dark:text-gray-400 text-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined !text-[16px] text-[#616b89]">groups</span> 25.3K followers
+                    </p>
+<p class="text-[#616b89] dark:text-gray-400 text-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined !text-[16px] text-[#616b89]">location_on</span> Paris
+                    </p>
+</div>
+<div class="mt-6 text-left space-y-2.5">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined !text-[18px] text-match-blue shrink-0 mt-0.5">check_circle</span>
+<p class="text-[#374151] dark:text-gray-300 text-xs leading-relaxed">Aligned with sustainable luxury values</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined !text-[18px] text-match-blue shrink-0 mt-0.5">check_circle</span>
+<p class="text-[#374151] dark:text-gray-300 text-xs leading-relaxed">High engagement with Gen Z luxury buyers</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined !text-[18px] text-match-blue shrink-0 mt-0.5">check_circle</span>
+<p class="text-[#374151] dark:text-gray-300 text-xs leading-relaxed">Premium visual aesthetic matches brand</p>
+</div>
+</div>
+</div>
+<div class="w-full flex flex-col gap-2 pt-4 border-t border-gray-100 dark:border-gray-800">
+<button class="w-full py-2.5 rounded-lg border border-primary text-primary text-sm font-bold hover:bg-primary/5 transition-colors">View Profile</button>
+<button class="w-full py-2.5 rounded-lg bg-primary text-white text-sm font-bold hover:bg-blue-700 transition-colors">Send Email</button>
+</div>
+</div>
+<div class="bg-white dark:bg-[#1a1e2e] border border-[#dbdee6] dark:border-[#2d334a] rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col items-center text-center">
+<div class="relative mb-6">
+<div class="size-[120px] bg-center bg-no-repeat bg-cover rounded-full border border-gray-100 dark:border-gray-800" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCwL88NLqlUkqHuLEhFlC7qEy-_4H-KjCQV4qP9zFqC_bKkU4HueF6StTJtJivp4smDawT5oBh3TikRImCDluuoGT0I8SfCpKG18Apfa_XDROvE64RQl1WHbfen4yv6S_ubhP20prykLArxFP2KLsFA80duHDGsyWJfLDjaP2_PI76ms02aPHwrGowEm0JF1P8YeoXSuMOQo1Sz0okweAypHTd2KKaiBScFmLBdJoLlpuKx629zAmJqnX6FKVTDLRIz_j_82DNLu0s");'></div>
+<div class="absolute -top-2 -right-2 size-[60px] bg-match-green text-white rounded-full flex items-center justify-center font-bold text-sm border-4 border-white dark:border-[#1a1e2e] shadow-sm">92%</div>
+</div>
+<div class="mb-6 flex-1 w-full">
+<h3 class="text-[#111318] dark:text-white text-lg font-bold">@vogue_paris_insights</h3>
+<div class="mt-2 space-y-1">
+<p class="text-[#616b89] dark:text-gray-400 text-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined !text-[16px] text-[#616b89]">groups</span> 142K followers
+                    </p>
+<p class="text-[#616b89] dark:text-gray-400 text-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined !text-[16px] text-[#616b89]">location_on</span> Milan
+                    </p>
+</div>
+<div class="mt-6 text-left space-y-2.5">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined !text-[18px] text-match-blue shrink-0 mt-0.5">check_circle</span>
+<p class="text-[#374151] dark:text-gray-300 text-xs leading-relaxed">Frequent collaborator with heritage brands</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined !text-[18px] text-match-blue shrink-0 mt-0.5">check_circle</span>
+<p class="text-[#374151] dark:text-gray-300 text-xs leading-relaxed">Authority in European high-fashion sector</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined !text-[18px] text-match-blue shrink-0 mt-0.5">check_circle</span>
+<p class="text-[#374151] dark:text-gray-300 text-xs leading-relaxed">Consistent 15% month-over-month growth</p>
+</div>
+</div>
+</div>
+<div class="w-full flex flex-col gap-2 pt-4 border-t border-gray-100 dark:border-gray-800">
+<button class="w-full py-2.5 rounded-lg border border-primary text-primary text-sm font-bold hover:bg-primary/5 transition-colors">View Profile</button>
+<button class="w-full py-2.5 rounded-lg bg-primary text-white text-sm font-bold hover:bg-blue-700 transition-colors">Send Email</button>
+</div>
+</div>
+<div class="bg-white dark:bg-[#1a1e2e] border border-[#dbdee6] dark:border-[#2d334a] rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col items-center text-center">
+<div class="relative mb-6">
+<div class="size-[120px] bg-center bg-no-repeat bg-cover rounded-full border border-gray-100 dark:border-gray-800" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCCJzAV8ndeTV5ZJqsrZ8mq6lQg7GQdJPyY6YnpSsG8ymfoBG-Vyf9RiMvckh31pY3rtqqiCJnqFKMv460lwVbYT-ASmcG4m8Iq8_5wMQRFP54XIPcDWYaTtX7MxDC8IarlL6KMR9f4UHC693oGgUoQpi2WABSa5WYHbnAvsAW7ATxsBSJzovFZvilDDy9R0I0qOEe16DhOCoieyEL18eQ3RzAgVNkUW1od_a5i-hUnP1FpEduUPLke_9YNIysb3Bj2acbKrwUbx4I");'></div>
+<div class="absolute -top-2 -right-2 size-[60px] bg-match-blue text-white rounded-full flex items-center justify-center font-bold text-sm border-4 border-white dark:border-[#1a1e2e] shadow-sm">84%</div>
+</div>
+<div class="mb-6 flex-1 w-full">
+<h3 class="text-[#111318] dark:text-white text-lg font-bold">@luxury_tech_daily</h3>
+<div class="mt-2 space-y-1">
+<p class="text-[#616b89] dark:text-gray-400 text-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined !text-[16px] text-[#616b89]">groups</span> 89K followers
+                    </p>
+<p class="text-[#616b89] dark:text-gray-400 text-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined !text-[16px] text-[#616b89]">location_on</span> NYC
+                    </p>
+</div>
+<div class="mt-6 text-left space-y-2.5">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined !text-[18px] text-match-blue shrink-0 mt-0.5">check_circle</span>
+<p class="text-[#374151] dark:text-gray-300 text-xs leading-relaxed">Emerging voice in luxury innovation</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined !text-[18px] text-match-blue shrink-0 mt-0.5">check_circle</span>
+<p class="text-[#374151] dark:text-gray-300 text-xs leading-relaxed">High conversion on tech partnerships</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined !text-[18px] text-match-blue shrink-0 mt-0.5">check_circle</span>
+<p class="text-[#374151] dark:text-gray-300 text-xs leading-relaxed">Audience skew: 25-45 HNWIs</p>
+</div>
+</div>
+</div>
+<div class="w-full flex flex-col gap-2 pt-4 border-t border-gray-100 dark:border-gray-800">
+<button class="w-full py-2.5 rounded-lg border border-primary text-primary text-sm font-bold hover:bg-primary/5 transition-colors">View Profile</button>
+<button class="w-full py-2.5 rounded-lg bg-primary text-white text-sm font-bold hover:bg-blue-700 transition-colors">Send Email</button>
+</div>
+</div>
+</div>
+<div class="flex justify-center mb-12">
+<button class="flex items-center gap-2 px-8 py-3 rounded-xl border border-[#dbdee6] dark:border-[#2d334a] text-[#111318] dark:text-white text-sm font-bold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+            Load More Discoveries
+            <span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</main>
+<footer class="max-w-[1200px] mx-auto px-10 py-6 border-t border-gray-200 dark:border-gray-800 flex justify-center items-center">
+<p class="text-[#616b89] dark:text-gray-400 text-xs text-center">© 2024 PartnerScout AI. Professional Luxury Discovery Platform.</p>
+</footer>
+
+</body></html>

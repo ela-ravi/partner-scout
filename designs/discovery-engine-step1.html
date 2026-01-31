@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Discovery Engine Configuration - PartnerScout AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1346ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101422",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { font-family: 'Inter', sans-serif; }
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #1346ec 0%, #6366f1 100%);
+        }
+        .custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #1346ec;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen font-display">
+<header class="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-6 md:px-12 py-3">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-primary text-white p-1.5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">diamond</span>
+</div>
+<h2 class="text-[#111318] dark:text-white text-lg font-bold leading-tight tracking-tight">PartnerScout AI</h2>
+</div>
+<nav class="hidden md:flex flex-1 justify-center gap-8">
+<a class="text-gray-500 hover:text-primary dark:text-gray-400 text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-primary dark:text-primary text-sm font-bold border-b-2 border-primary pb-1" href="#">Onboarding</a>
+<a class="text-gray-500 hover:text-primary dark:text-gray-400 text-sm font-medium transition-colors" href="#">Analytics</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-gray-100 dark:bg-gray-800 border-none rounded-full text-sm w-48 focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-gray-400" placeholder="Search brands..." type="text"/>
+</div>
+<button class="p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+</button>
+<button class="p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+</button>
+<div class="h-8 w-px bg-gray-200 dark:bg-gray-700 mx-1"></div>
+<div class="flex items-center gap-3">
+<div class="bg-[#fce7d2] flex items-center justify-center rounded-full h-9 w-9 border border-[#f5d0b0] cursor-pointer">
+<span class="material-symbols-outlined text-[#8a5d3b] text-xl">face</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div class="max-w-7xl mx-auto px-6 md:px-12 mt-8">
+<div class="flex flex-col items-end">
+<span class="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-[0.2em] mb-2">STEP 1 OF 2</span>
+<div class="flex items-center gap-2">
+<div class="h-2 w-16 rounded-full bg-primary"></div>
+<div class="h-2 w-16 rounded-full border border-gray-300 dark:border-gray-700 bg-transparent"></div>
+</div>
+</div>
+</div>
+<main class="max-w-7xl mx-auto px-6 md:px-12 py-8">
+<div class="mb-8">
+<div class="mb-4">
+<span class="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-[0.2em]">SETTING UP DISCOVERY CONFIGURATION</span>
+<div class="h-0.5 w-16 bg-primary mt-1.5"></div>
+</div>
+<h1 class="text-[#111318] dark:text-white text-3xl font-black leading-tight tracking-tight">Discovery Engine Configuration</h1>
+<p class="text-[#616b89] dark:text-gray-400 text-base font-normal mt-1">Set up your AI parameters to discover high-affinity luxury brand partners.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-10 gap-10">
+<div class="lg:col-span-4 space-y-8">
+<div class="bg-white dark:bg-gray-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800 shadow-sm">
+<h3 class="text-[#111318] dark:text-white text-xl font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">settings_input_component</span>
+                        Engine Parameters
+                    </h3>
+<div class="space-y-6">
+<div>
+<label class="block text-[#111318] dark:text-gray-200 text-sm font-semibold mb-2">Brand Identity &amp; DNA</label>
+<div class="relative">
+<textarea class="w-full rounded-lg border border-gray-200 dark:border-gray-700 dark:bg-gray-800 focus:ring-2 focus:ring-primary/20 focus:border-primary min-h-[140px] p-3 text-sm dark:text-white placeholder:text-gray-400" placeholder="Describe your brand DNA, heritage, target demographic, and visual aesthetic..."></textarea>
+<div class="absolute bottom-2 right-3 text-[10px] font-bold text-gray-400 tracking-wider">0/500</div>
+</div>
+</div>
+<div>
+<label class="block text-[#111318] dark:text-gray-200 text-sm font-semibold mb-2">Lookalike Partners</label>
+<div class="flex flex-wrap gap-2 p-2 rounded-lg border border-gray-200 dark:border-gray-700 dark:bg-gray-800 min-h-[46px] items-center">
+<span class="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 text-xs font-medium px-2 py-1 rounded-md flex items-center gap-1">
+                                    @example_brand
+                                    <span class="material-symbols-outlined text-xs cursor-pointer">close</span>
+</span>
+<input class="border-none focus:ring-0 bg-transparent text-sm flex-1 min-w-[100px]" placeholder="Add brand handle..." type="text"/>
+</div>
+<p class="mt-2 text-[11px] italic text-gray-500 dark:text-gray-400">We use these to calibrate our visual and semantic alignment models.</p>
+</div>
+<div>
+<label class="block text-[#111318] dark:text-gray-200 text-sm font-semibold mb-2">Discovery Hashtags</label>
+<div class="flex flex-wrap gap-2">
+<span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 border border-primary/20">
+                                    #luxuryretail
+                                    <span class="material-symbols-outlined text-xs cursor-pointer">close</span>
+</span>
+<span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full border border-primary/20">#exclusive</span>
+<span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-full border border-primary/20">#highfashion</span>
+<button class="text-primary text-xs font-bold px-3 py-1.5 rounded-full border border-dashed border-primary/40 hover:bg-primary/5 transition-colors">+ Add Tag</button>
+</div>
+</div>
+<div class="pt-2">
+<div class="flex justify-between items-center mb-4">
+<label class="text-[#111318] dark:text-gray-200 text-sm font-semibold">Match Sensitivity</label>
+<span class="text-primary text-xs font-bold px-2 py-0.5 bg-primary/10 rounded">50% Balanced</span>
+</div>
+<input class="w-full h-1.5 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer custom-slider" max="100" min="0" type="range" value="50"/>
+<div class="flex justify-between mt-2">
+<span class="text-[10px] font-bold text-gray-400 tracking-widest">BROAD</span>
+<span class="text-[10px] font-bold text-gray-400 tracking-widest">STRICT</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-10 bg-gradient-primary text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all flex items-center justify-center gap-2">
+<span>Initialize Discovery Engine</span>
+<span class="material-symbols-outlined text-xl">rocket_launch</span>
+</button>
+</div>
+</div>
+<div class="lg:col-span-6 space-y-8">
+<div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 shadow-sm overflow-hidden relative">
+<div class="absolute top-0 right-0 p-4 opacity-5">
+<span class="material-symbols-outlined text-8xl">neurology</span>
+</div>
+<h4 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-6">How our AI Agents work</h4>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="space-y-2">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">1</div>
+<p class="font-bold text-sm dark:text-white">Deep Scan</p>
+<p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">Analyzing 50k+ visual and historical data points from social media and luxury blogs.</p>
+</div>
+<div class="space-y-2">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">2</div>
+<p class="font-bold text-sm dark:text-white">Semantic Check</p>
+<p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">Parsing captions and media kits to align brand voice and core values.</p>
+</div>
+<div class="space-y-2">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">3</div>
+<p class="font-bold text-sm dark:text-white">Threshold Filter</p>
+<p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">Applying sensitivity parameters to rank brands by compatibility score.</p>
+</div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-4 px-2">
+<div class="flex items-center gap-2">
+<h3 class="text-lg font-bold dark:text-white">REAL-TIME PREVIEW</h3>
+<div class="flex items-center gap-1.5 bg-green-500/10 text-green-600 dark:text-green-400 text-[10px] font-black px-2 py-0.5 rounded-full border border-green-200 dark:border-green-500/20">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+</span>
+                                SIMULATOR LIVE
+                            </div>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-900 rounded-2xl border-2 border-primary/20 p-8 shadow-xl">
+<div class="flex flex-col md:flex-row gap-8 items-start">
+<div class="relative flex-shrink-0">
+<div class="h-[80px] w-[80px] rounded-full border-4 border-white dark:border-gray-800 shadow-md bg-center bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBgdIefu26MLb5Zk29ektiGcQRNvtmSzslB0aOzMm0KYzzYFupTeV-t5gXv1PKCp0JxTkHeZ7UxmslwCNbTz5aZYbGW2acA50JFlwYbC6qvgZ43Eqv_bI2kRAHjci2BH8DPFVMitESDMIg8Bj4AQrF0CRBR_0Ox3zdC4FerjsX9fBkF2eGKWDKlEH4_R0U0IdKK6Wu99Bo6qbv7TmSwtY0c9o65hUoS9UCxMjXDPpz9wUXLCc885rjlD019Y4fxeiyVZ3pSo0STY2c')">
+</div>
+<div class="absolute -bottom-1 -right-1 h-10 w-10 rounded-full bg-white dark:bg-gray-800 p-1 shadow-lg">
+<div class="h-full w-full rounded-full border-2 border-primary flex items-center justify-center bg-primary/5">
+<span class="text-primary font-black text-[10px]">87%</span>
+</div>
+</div>
+</div>
+<div class="flex-1 space-y-4">
+<div>
+<h4 class="text-2xl font-black text-gray-900 dark:text-white leading-none">@luxury_boutique</h4>
+<p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Paris, France • Haute Couture</p>
+</div>
+<div class="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl border-l-4 border-primary italic">
+<p class="text-sm text-gray-700 dark:text-gray-300">"The visual DNA matches your aesthetic profile. Their commitment to 'quiet luxury' aligns with your recent brand campaign imagery."</p>
+<p class="text-[10px] font-bold text-primary mt-2 uppercase tracking-widest">— AI REASONING ENGINE</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider border border-gray-200 dark:border-gray-700">Visual Match</span>
+<span class="bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider border border-gray-200 dark:border-gray-700">HERITAGE FIT</span>
+<span class="bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider border border-gray-200 dark:border-gray-700">Niche Audience</span>
+</div>
+</div>
+</div>
+<div class="mt-8 grid grid-cols-4 gap-3">
+<div class="aspect-square rounded-lg bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC4wBZ5lDKsvk46pWgtg85_s_eyfr5yUNaMbxY_TqmPsZ2LCiWQxoqOp4MYAtFJYFj85_loYhIsQhmbxPlb5BGjl-IL8FkUpLQ0zGwrj7vl2FpIMudohDKJyTvqq6Bc98G1MFwMgKTzgxevDNAXaXDSPbrLgvcMIWIUHRMETL7bgF-1d9oQW4d-H-hZah3oxo9dMHFtB0YvpZJ0fOekplNB46HkAx6WdZkaolLpQHC_0vVbi1uwIGZ0En7v_CKGov_asRp8OemgGmY')"></div>
+<div class="aspect-square rounded-lg bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBewjerAVo4eZXkVwHNCm4eX30P1g71NwDhtSOZSlh30N_nLQuK6lcgi5wdzmyMjzJpwTRj52foHFUT4zI3DGBbwpi6OYb8ekk3Cq9LwStL_LgkKW74a6QjSuY10tQI3qqKH7JFHlf7u0QbtVgMwfw5OXZeddSwVMhzbxPCNBOIwxtvmA0KRsexo-yl_T1fFUwKs8CyyUOa26zowoSRl_C3EfcMjTjagLISDv8opKmrpNyh17TJNB7TOwOZ6O6z5ExVEZwl7lDbtg4')"></div>
+<div class="aspect-square rounded-lg bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBlzdDMrHf6m2rkjZw-yLd4qOEnXIXnRwa7n2TkNxbijVtcuKAxDWBPmoZfrFXpMUdSD2DjU2tCl_iOEWnkQfpKoOzQztE6ceTRijIpgbGYYtqyjvQU5AYR5JbJlyOyACEdWYFxL_KBujL0XAHIQvEKPHQmWQdlETt0L7gNmbYiGlVJ2QFQ44lp0jUx3DdXwNtn_dcXdjxAn60T942wQZFOrKTvrNtr-XRr__8nJJWG-EpVF0neidQI5iWMrO7hYHFIuriJrSNYBGE')"></div>
+<div class="aspect-square rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center border border-dashed border-gray-300 dark:border-gray-700 text-gray-400 text-xs font-bold">+12 More</div>
+</div>
+</div>
+</div>
+<div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/50 p-4 rounded-xl flex gap-4">
+<div class="flex-shrink-0">
+<span class="material-symbols-outlined text-blue-500 fill-1">info</span>
+</div>
+<div>
+<h5 class="text-sm font-bold text-blue-900 dark:text-blue-100">Discovery Tip</h5>
+<p class="text-xs text-blue-700 dark:text-blue-300 mt-1 leading-relaxed">
+                            The engine performs best when you provide both aesthetic descriptors and concrete brand examples. Adding high-precision hashtags like <span class="font-bold">#heritageLuxury</span> further narrows the semantic gap.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-20 border-t border-gray-200 dark:border-gray-800 py-10 px-6 md:px-12 bg-white dark:bg-background-dark">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2 opacity-60">
+<span class="material-symbols-outlined text-sm">diamond</span>
+<span class="text-xs font-medium dark:text-white">© 2024 PartnerScout AI. All rights reserved.</span>
+</div>
+<div class="flex gap-8">
+<a class="text-xs font-medium text-gray-500 hover:text-primary dark:text-gray-400 transition-colors" href="#">Privacy Policy</a>
+<a class="text-xs font-medium text-gray-500 hover:text-primary dark:text-gray-400 transition-colors" href="#">Terms of Service</a>
+<a class="text-xs font-medium text-gray-500 hover:text-primary dark:text-gray-400 transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-xs">shield_with_heart</span>
+                    AI Ethics
+                </a>
+</div>
+</div>
+</footer>
+
+</body></html>

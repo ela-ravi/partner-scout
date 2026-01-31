@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Refined Profile Detail Modal - PartnerScout AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1346ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101422",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .modal-scrollbar::-webkit-scrollbar { width: 6px; }
+        .modal-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .modal-scrollbar::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }
+        .modal-scrollbar::-webkit-scrollbar-thumb:hover { background: #d1d5db; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex items-center justify-center p-4">
+<div class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-6">
+<button class="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="w-full max-w-[900px] max-h-[90vh] bg-white dark:bg-gray-900 rounded-xl shadow-2xl overflow-hidden flex flex-col relative">
+<div class="p-8 pb-0 flex-none bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800">
+<div class="flex items-start justify-between gap-6 mb-6">
+<div class="flex-none">
+<div class="w-[140px] h-[140px] rounded-full bg-center bg-cover border-4 border-white dark:border-gray-800 shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBweUoU6prku_CvwFH4tDDLRVI9rO6F1PTBOudpw0tFs6OMa213rsGzn1-Wz0DXmAXyi-0fk5QbpIdKD3cxrFKy_nf5WV2qPi1jwmh2wakbaN2mRHZvRa6a67V8rsUJjwNiMVV-8iGvYIDun-6Kt90Pg9UzRxHwuasQsn1Owt72eRl5ljjAk0mVPzoTEt_wDFOh2ezdjiA1l0de-gen_l1ZrMxrspZOQqpGsJH6rTqmO6wIyLdD-aTBoprhuHy88t7IIq9CB8hc_ZY")'>
+</div>
+</div>
+<div class="flex-1 pt-2">
+<div class="flex items-center gap-2 mb-1">
+<h2 class="text-2xl font-bold text-[#111318] dark:text-white">@elena_luxury_style</h2>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1">verified</span>
+</div>
+<p class="text-[#616b89] dark:text-gray-400 text-base font-normal mb-3">Paris, France • Fashion &amp; Lifestyle</p>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-wide">
+                            VERIFIED PARTNER
+                        </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-xs font-bold">
+                            Tier 1 Influencer
+                        </span>
+</div>
+</div>
+<div class="flex-none flex flex-col items-center gap-4">
+<div class="relative w-24 h-24 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-gray-100 dark:text-gray-800" cx="48" cy="48" fill="transparent" r="42" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-primary" cx="48" cy="48" fill="transparent" r="42" stroke="currentColor" stroke-dasharray="263.89" stroke-dashoffset="34.30" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-xl font-bold text-[#111318] dark:text-white">87%</span>
+<span class="text-[10px] font-bold text-[#616b89] dark:text-gray-400 uppercase tracking-wider">Match</span>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white font-bold py-2.5 px-6 rounded-lg text-sm transition-all w-full shadow-lg shadow-primary/20">
+                        Send Email
+                    </button>
+</div>
+</div>
+<div class="flex gap-8 border-b border-gray-100 dark:border-gray-800">
+<a class="border-b-2 border-primary pb-3 text-sm font-bold text-[#111318] dark:text-white" href="#">Overview</a>
+<a class="border-b-2 border-transparent pb-3 text-sm font-bold text-[#616b89] dark:text-gray-400 hover:text-primary transition-colors" href="#">Match Analysis</a>
+<a class="border-b-2 border-transparent pb-3 text-sm font-bold text-[#616b89] dark:text-gray-400 hover:text-primary transition-colors" href="#">Contact Info</a>
+<a class="border-b-2 border-transparent pb-3 text-sm font-bold text-[#616b89] dark:text-gray-400 hover:text-primary transition-colors" href="#">Activity</a>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-8 modal-scrollbar bg-white dark:bg-gray-900 pb-[40px]">
+<div class="grid grid-cols-3 gap-4 mb-8">
+<div class="bg-[#f0f1f4] dark:bg-gray-800/50 p-6 rounded-xl border border-gray-50 dark:border-gray-800">
+<p class="text-sm font-medium text-[#616b89] dark:text-gray-400 mb-1">Followers</p>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-[#111318] dark:text-white">1.2M</span>
+<span class="text-green-600 text-sm font-bold">+2.4%</span>
+</div>
+</div>
+<div class="bg-[#f0f1f4] dark:bg-gray-800/50 p-6 rounded-xl border border-gray-50 dark:border-gray-800">
+<p class="text-sm font-medium text-[#616b89] dark:text-gray-400 mb-1">Engagement</p>
+<span class="text-2xl font-bold text-[#111318] dark:text-white">4.5%</span>
+<p class="text-xs text-[#616b89] dark:text-gray-500 mt-1">High for category</p>
+</div>
+<div class="bg-[#f0f1f4] dark:bg-gray-800/50 p-6 rounded-xl border border-gray-50 dark:border-gray-800">
+<p class="text-sm font-medium text-[#616b89] dark:text-gray-400 mb-1">Avg. Likes</p>
+<span class="text-2xl font-bold text-[#111318] dark:text-white">12.4K</span>
+<p class="text-xs text-[#616b89] dark:text-gray-500 mt-1">Consistent performance</p>
+</div>
+</div>
+<div class="mb-8 p-5 rounded-xl border border-primary/20 bg-primary/5 flex gap-4">
+<span class="material-symbols-outlined text-primary">info</span>
+<div>
+<h4 class="text-sm font-bold text-primary mb-1 uppercase tracking-wider">Brand Positioning</h4>
+<p class="text-[#111318] dark:text-gray-300 text-sm leading-relaxed">
+                        Elena focuses on high-end minimalist aesthetics with a strong emphasis on architectural fashion and sustainable luxury. Her audience shows high affinity for heritage houses and artisan leather goods.
+                    </p>
+</div>
+</div>
+<div class="mb-10">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">smart_toy</span>
+<h3 class="text-lg font-bold text-[#111318] dark:text-white">AI Match Breakdown</h3>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-semibold text-[#616b89] dark:text-gray-400">Visual Aesthetic Match</span>
+<span class="text-sm font-bold text-primary">92%</span>
+</div>
+<div class="h-2 w-full bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-semibold text-[#616b89] dark:text-gray-400">Target Audience Alignment</span>
+<span class="text-sm font-bold text-primary">85%</span>
+</div>
+<div class="h-2 w-full bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 85%"></div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">grid_view</span>
+<h3 class="text-lg font-bold text-[#111318] dark:text-white">Recent Campaigns</h3>
+</div>
+<div class="grid grid-cols-3 gap-[16px]">
+<div class="w-[220px] h-[220px] rounded-[8px] bg-gray-100 dark:bg-gray-800 overflow-hidden relative group cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwLjNkhTsaez223LLLxDrf9qVe92PR4xO9Q2o0GgU45trKZx_L1JOHXJHfhvCsl4j4BRCbOJU0OJZL2dn_KG0SnotD1BNvH1t46THrttrjKPCgDdoHg1d7ALof7A1VhlkQnqSalXoFuP2XEt-B7WYKX9hrCezDtatWNgpzL2gJW2kPPXYnh-yzuDB1qiDr6BH_Sgd-9FonMXkwabSlXWu_PfP7CliiXFdfB3bPkjiyktfYjWZLbtk4F3S3vNT9Y8x3CAWWgzcVQVs"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="text-white font-bold text-sm">View Post</span>
+</div>
+</div>
+<div class="w-[220px] h-[220px] rounded-[8px] bg-gray-100 dark:bg-gray-800 overflow-hidden relative group cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH3p1EncQiP1ybLOco-1pBh-i1WfKcK7vWinyHYtpwueNowOKAVv4M6sTrYsLMACVqr69hpcoOaLtDRthte3iZtSAqky0EU9Aiql-DuOj-YTlQ9XX_C4cs30XItL2cxRL0xFtCYWXLeuMEKc3wfL-FX0i6ook7V7I7uULkP0GuSc6nLWv58oXmOFc8voZcDaqcfPYDr4c3PZXRzSCxKjxJDNMdS0Ws7EXrxeFB6z6Y22Wr8IR_oYxziQ4hVNfxicd4S6VrJlNPBXc"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="text-white font-bold text-sm">View Post</span>
+</div>
+</div>
+<div class="w-[220px] h-[220px] rounded-[8px] bg-gray-100 dark:bg-gray-800 overflow-hidden relative group cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0FK1aYVxChdtUhw1YGCLRm6saMUjY_MK91YEUreKsHMJ76bvG-gXywjqRIWfqNtE7_nNZS3O_-CC1v3EF4t4-AviizO3lJaaeTxufNbwssvN9_YAZ7p6wCiGjlS9sDyWTdFrrnL1JVpVH5XftY7Xxo2TTXlXMwt362MuIcxvAK5q4wLYGfnx8Gfhz3C_DEJ-Cs4pIbE8n54FxHkGH2_cwdgcIrrwFqn-8gjstU7wc55zaPEMGa_bjiuXnOWvJmffZGwmWoePexi8"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="text-white font-bold text-sm">View Post</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</body></html>
